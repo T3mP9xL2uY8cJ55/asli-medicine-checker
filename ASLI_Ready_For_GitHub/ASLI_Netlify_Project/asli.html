@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asli: check before you take</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eff4f3;--card:#fff;--ink:#162e2e;--mute:#4f6564;--line:#d2dfdc;--brand:#306965;--on:#fff;--okbg:#e5f2ec;--ok:#347051;--warnbg:#f8efd8;--warn:#91601f;--badbg:#f7e4e1;--bad:#a53124;--unkbg:#e7ebeb;--unk:#5b6969}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:12px 18px;flex-wrap:nowrap;white-space:nowrap}
+nav b{font-size:22px;color:var(--brand);margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a.cta{background:var(--brand);color:var(--on);padding:8px 14px;border-radius:10px}
+section{max-width:760px;margin:0 auto;padding:36px 18px}
+h1,h2{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 12px;color:var(--ink)}
+h2{font-size:26px;margin:0 0 12px}
+p{margin:0 0 12px}.mute{color:var(--mute)}.small{font-size:14px;color:var(--mute)}
+.btn{display:inline-block;background:var(--brand);color:var(--on);padding:14px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn{margin:0 8px 10px 0}.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+ul.f{list-style:none;padding:0;margin:0}
+ul.f li{padding:12px 0;border-top:1px solid var(--line)}
+ul.f li b{display:block}
+ol{padding-left:22px}ol li{margin-bottom:10px}
+.phone{max-width:380px;margin:18px auto 0;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:18px}
+input{width:100%;padding:13px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:6px 0 12px}
+label{font-weight:700;font-size:15px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.res{border-radius:14px;padding:14px 16px;margin-top:14px}
+.res h3{margin:0 0 4px;font-size:22px}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.unk{background:var(--unkbg);color:var(--unk)}
+.res p{color:var(--ink);margin:0 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.ans{display:grid;gap:10px}
+.ans div{border-radius:12px;padding:12px 14px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:15px}
+.next{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px;font-size:15px}.next h3{margin:0 0 6px;font-size:18px}.next ol{padding-left:20px;margin:6px 0}.next a{color:var(--brand);font-weight:700}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.tabs button[aria-selected="true"]{background:var(--brand);color:var(--on);border-color:var(--brand)}.hide{display:none}.card2{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.tag{display:inline-block;background:var(--unkbg);color:var(--unk);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;margin:0 8px 0 0;vertical-align:middle}.tag.live{background:var(--okbg);color:var(--ok)}
+.bc{display:block;width:100%;max-width:260px;height:64px;margin:10px auto 14px;color:var(--ink);overflow:hidden;background:#fff;padding:6px;border-radius:8px;border:1px solid var(--line)}.bc .scanline{fill:#c0392b;opacity:0}.scanning .scanline{opacity:.9;animation:sweep .7s linear}@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.scanning .scanline{animation:none}}
+.code{display:block;width:100%;max-width:250px;margin:14px auto;color:#162e2e;overflow:hidden}.code .scanline{fill:#c0392b;opacity:0}.scanning .scanline{opacity:.9;animation:sweepc .7s linear}@keyframes sweepc{from{transform:translateX(0)}to{transform:translateX(12.7px)}}
+.hcard{position:relative;max-width:340px;margin:14px auto 0;background:#fff;border:2px solid var(--line);border-radius:28px;padding:22px 22px 26px}.hcard h3{font:600 26px "Source Serif 4",Georgia,serif;margin:0 0 2px}.regrow{color:var(--mute);font-size:16px;margin-top:4px}
+.stamp{position:absolute;right:-12px;bottom:16px;transform:rotate(4deg);background:#e5f2ec;color:#2f6e50;border:3px solid #2f6e50;border-radius:14px;padding:8px 18px;font-weight:700;font-size:20px}
+.ans{display:grid;gap:14px}.ans .a{border:3px solid;border-radius:20px;padding:18px 20px}.ans .a h3{margin:0 0 6px;font-size:22px}.ans .a p{margin:0;color:var(--ink)}.ans .a-ok{background:#e5f2ec;border-color:#347051}.ans .a-ok h3{color:#347051}.ans .a-warn{background:#f8efd8;border-color:#91601f}.ans .a-warn h3{color:#91601f}.ans .a-bad{background:#f7e4e1;border-color:#a53124}.ans .a-bad h3{color:#a53124}.ans .a-unk{background:#e7ebeb;border-color:#5b6969}.ans .a-unk h3{color:#5b6969}
+.phone{max-width:380px;margin:18px auto 0;background:var(--bg);border:14px solid #162e2e;border-radius:46px;padding:22px 20px 26px}.phone .logo{font:600 34px "Source Serif 4",Georgia,serif;color:#306965;margin:0 0 10px}.phone .yh{font:600 28px "Source Serif 4",Georgia,serif;margin:0 0 14px}.rows{margin:18px 0 6px}.rows div{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-top:2px solid var(--line);font-size:18px}.rows div span:last-child{color:var(--mute);text-align:right}.phone .btn.alt{width:100%;text-align:center;margin:10px 0 0}
+nav select{font:inherit;font-size:14px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.plans{display:grid;gap:14px}.plan{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}.plan.hl{border-color:#306965}.plan h3{margin:0 0 4px;font:600 22px "Source Serif 4",Georgia,serif}.plan .price{font-size:28px;font-weight:700;margin-bottom:8px}.plan .price span{font-size:14px;font-weight:400;color:var(--mute)}.plan ul{padding-left:20px;margin:0 0 14px}.plan li{margin-bottom:4px}.plan .btn{margin:0}
+.sres{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}.sres h3{margin:0 0 6px;font:600 22px "Source Serif 4",Georgia,serif}.sres .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:2px solid var(--line);font-size:16px}.sres .row span:last-child{color:var(--mute);text-align:right}.src{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}.src b{display:block;margin-bottom:4px}.src ul{margin:0;padding-left:18px}.src a{color:#306965;font-weight:700}
+.chk{padding-left:0;list-style:none;margin:8px 0}.chk li{margin-bottom:10px}.chk input{width:auto;margin:0 8px 0 0}.chk label{font-weight:400;font-size:16px}.chk a,.card2 a{color:#306965;font-weight:700}.card2 select{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:6px 0 10px}
+.ghead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin-top:12px}.ghead b{font:600 20px "Source Serif 4",Georgia,serif;color:var(--ink)}.ghead span{font-size:14px;color:var(--mute)}.fgrid{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:640px){.fgrid{grid-template-columns:1fr 1fr}}
+.fcard{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}.fcard:hover,.fcard:focus-visible{border-color:#306965}.fcard .num{display:inline-block;font:600 14px "Source Serif 4",Georgia,serif;color:#306965;border:2px solid #306965;border-radius:20px;padding:1px 10px;margin-bottom:10px}.fcard h3{margin:0 0 6px;font:600 22px "Source Serif 4",Georgia,serif;color:var(--ink)}.fcard p{margin:0 0 12px;color:var(--mute);font-size:16px}.fcard .open{color:#306965;font-weight:700}
+dialog{border:0;border-radius:24px;padding:0;max-width:640px;width:calc(100% - 24px);max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(22,46,46,.55)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 8px;position:sticky;top:0;background:var(--bg);z-index:2}.dh h2{margin:2px 0 0;font-size:26px}.dk{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#306965}#dx{all:unset;cursor:pointer;font-size:30px;line-height:1;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+.db{padding:4px 20px 22px}.dwhat{font-size:18px;margin:0 0 12px}.dcols{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:600px){.dcols{grid-template-columns:1fr 1fr}}.dcols>div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}.dcols b{display:block;margin-bottom:4px}.dcols ol,.dcols ul{margin:0;padding-left:18px}.dcols a{color:#306965;font-weight:700}
+.askbox{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.ans-text{white-space:pre-wrap}.tool{margin-top:16px}.tcard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px}.tool .phone{margin-top:0}
+.hero{background:linear-gradient(145deg,#2f6a64,#214e4b);color:#fff;border-radius:28px;padding:26px 22px 24px;box-shadow:0 10px 30px rgba(33,78,75,.25)}.brandline{display:flex;flex-direction:column;gap:2px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.25)}.brandline b{font-size:26px;letter-spacing:.12em}.brandline span{font-size:17px;color:#d6e8e4}.hero h1{color:#fff;margin:0 0 10px}.hero .lead{font-size:18px;color:#e6f0ee;margin:0 0 16px}.hbtns{display:flex;gap:10px;flex-wrap:wrap}.hbtn{display:inline-block;padding:13px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.55);color:#fff;font-weight:700;text-decoration:none}.hbtn.solid{background:#fff;color:#214e4b;border-color:#fff}.hfoot{font-size:14px;color:#cfe3df;margin:14px 0 4px}.hero .hcard{margin-top:16px;color:var(--ink)}
+.tscroll{overflow-x:auto;margin-top:8px}.cmp{border-collapse:collapse;min-width:760px;width:100%;font-size:14px;background:var(--card);border:2px solid var(--line)}.cmp th,.cmp td{border-top:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.cmp thead th{background:#e5efec;border-top:0}.cmp tr.gr th{background:#d7e6e2;color:#214e4b;font-weight:700}.cmp tr.pr th,.cmp tr.pr td{font-weight:700;background:#f3f7f6}
+.trow{display:flex;justify-content:space-between;gap:10px;border-top:2px solid var(--line);padding:10px 0;font-size:16px}.trow span:last-child{color:var(--mute);text-align:right}
+.hero{position:relative;overflow:hidden}.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12)}.hero::after{content:"";position:absolute;right:-20px;top:-20px;width:170px;height:170px;border-radius:50%;border:2px solid rgba(255,255,255,.12)}.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;color:#d6e8e4;margin-bottom:12px}
+.hgroups{display:grid;gap:8px;margin:0 0 18px}.hgroups div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 14px}.hgroups b{display:block;font-size:15px;color:#fff}.hgroups span{font-size:14px;color:#d6e8e4}
+.hero .hcard{margin-top:0}
+.ans.sm .a{padding:12px 16px;border-radius:16px;border-width:2px}.ans.sm .a h3{font-size:18px}.ans.sm .a p{font-size:15px}
+footer.site{max-width:760px;margin:0 auto;padding:0 18px 40px}.fwrap{border-top:2px solid var(--line);padding-top:22px;display:grid;gap:14px}.fbrand b{font:600 26px "Source Serif 4",Georgia,serif;color:#306965;display:block}.fbrand span{font-size:15px;color:var(--mute)}.flinks{display:flex;gap:16px;flex-wrap:wrap}.flinks a{color:var(--ink);font-weight:700;text-decoration:none}.fsocial{display:flex;gap:8px;flex-wrap:wrap}.fsocial a{display:inline-block;padding:8px 14px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;background:var(--card)}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+.followbar{background:#214e4b;margin-top:10px}.fb-in{max-width:760px;margin:0 auto;padding:24px 18px calc(24px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:16px;flex-wrap:wrap}.fb-in>span{color:#cfe3df;font-size:18px}.fb-icons{display:flex;gap:12px}.fb-icons a{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;color:#fff}.fb-icons a:hover,.fb-icons a:focus-visible{background:rgba(255,255,255,.14)}.fb-icons svg{width:22px;height:22px;fill:currentColor}
+nav button.cta{background:var(--brand);color:var(--on);padding:8px 14px;border-radius:10px;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer}.nbtn{all:unset;cursor:pointer;font:inherit;font-weight:600;font-size:15px;padding:8px 10px;border-radius:10px;color:var(--ink)}.nbtn:hover,.nbtn:focus-visible{background:#e5efec}
+.npanel{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:2px solid var(--line);padding:6px 18px 16px;max-height:75vh;overflow:auto;box-shadow:0 14px 24px rgba(22,46,46,.1);white-space:normal}.npanel .ni{max-width:724px;margin:0 auto}
+.nlink{display:block;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}.nlab{display:block;margin:12px 0 4px;font-weight:700;font-size:14px;color:var(--mute)}.npanel select{width:100%}
+.ng{font:600 16px "Source Serif 4",Georgia,serif;color:#306965;margin:12px 0 2px}.nfi{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:baseline;width:100%;padding:10px 4px;cursor:pointer;border-bottom:1px solid var(--line);color:var(--ink);font-weight:600;font-size:17px}.nfi small{font-size:13px;color:#306965;font-weight:700}.nfi:hover,.nfi:focus-visible{background:#e5efec}
+#printarea{display:none}@media print{body>*:not(#printarea){display:none!important}#printarea{display:block!important;padding:24px;font:16px/1.5 system-ui,sans-serif;color:#000}#printarea h1{font-size:26px}#printarea li{margin-bottom:6px}}
+#ax{all:unset;cursor:pointer;font-size:30px;line-height:1;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+.acard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}.acard b{display:block;margin-bottom:4px}.arow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.arow span:last-child{color:var(--mute);text-align:right}.stat{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px}.stat.p{background:#f8efd8;color:#91601f}.stat.v{background:#e5f2ec;color:#347051}.stat.n{background:#e7ebeb;color:#5b6969}
+#ab textarea{width:100%;min-height:90px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:6px 0 10px}#ab select{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:6px 0 10px}#ab input[type=checkbox]{width:auto;margin:0 8px 0 0}#ab .btn{margin:6px 8px 6px 0}#ab table{border-collapse:collapse;width:100%;font-size:15px}#ab td,#ab th{border-top:1px solid var(--line);padding:8px 6px;text-align:left}
+footer{max-width:760px;margin:0 auto;padding:10px 18px 40px}
+</style>
+</head>
+<body>
+<nav>
+<b>Asli</b>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="ar">Arabic · ⁨العربية⁩ · Plus</option><option value="ur">Urdu · ⁨اردو⁩ · Plus</option><option value="ru">Russian · ⁨Русский⁩ · Plus</option><option value="hi">Hindi · ⁨हिन्दी⁩ · Plus</option></select>
+<button class="cta" id="nf" aria-expanded="false" aria-controls="pf">Try it now</button>
+<div class="npanel hide" id="pf"><div class="ni" id="pfin"></div></div>
+</nav>
+<div id="langnote" class="note hide" style="margin:10px 18px;max-width:724px"><b>Languages are part of the Plus plan.</b> Arabic, Urdu, Russian and Hindi are available on Plus and on business plans. <a href="#plans">See plans</a> <button id="langx" style="float:right;border:0;background:none;font:inherit;cursor:pointer;color:inherit" aria-label="Close">×</button></div>
+
+<section id="top">
+<div class="hero">
+<div class="brandline"><b>ASLI</b><span>أصلي</span></div>
+<h1>Check before you take.</h1>
+<p class="lead" style="margin-bottom:6px">Scan or search any medicine.<br>See if it’s okay and if you can bring it into the UAE.</p>
+<p class="lead" style="font-size:16px;color:#cfe3df;margin-bottom:18px" dir="rtl">امسح أو ابحث عن أي دواء.<br>وشوف إذا هو مناسب وإذا تقدر تدخله الإمارات.</p>
+<div class="hbtns">
+<a class="hbtn solid" href="#features" id="hero-scan">Scan barcode · مسح الباركود</a>
+<a class="hbtn" href="#features" id="hero-search">Search medicine · بحث عن دواء</a>
+</div>
+<div class="hgroups" style="margin-top:18px">
+<div><b>Travel check · فحص السفر</b><span>Can you bring it into the UAE?</span></div>
+<div><b>My trip · رحلتي</b><span>Save medicines for your journey</span></div>
+<div><b>Ask Asli · اسأل أصلي</b><span>Plain answers with official sources</span></div>
+<div><b>Report a problem · بلّغ عن مشكلة</b><span>Flag a pack or batch</span></div>
+</div>
+<p class="hfoot">Clear answers. Linked to official sources.</p>
+</div>
+<div class="hcard" style="margin-top:18px"><h3>Sample medicine</h3><div class="small">Batch 24B17 · Exp 08/2028</div><svg class="code" viewBox="0 0 13 13" role="img" aria-label="Example 2D code on a medicine" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><rect x="0" y="0" width=".86" height=".86" rx=".14"/><rect x="2" y="0" width=".86" height=".86" rx=".14"/><rect x="4" y="0" width=".86" height=".86" rx=".14"/><rect x="6" y="0" width=".86" height=".86" rx=".14"/><rect x="8" y="0" width=".86" height=".86" rx=".14"/><rect x="10" y="0" width=".86" height=".86" rx=".14"/><rect x="12" y="0" width=".86" height=".86" rx=".14"/><rect x="0" y="1" width=".86" height=".86" rx=".14"/><rect x="1" y="1" width=".86" height=".86" rx=".14"/><rect x="3" y="1" width=".86" height=".86" rx=".14"/><rect x="5" y="1" width=".86" height=".86" rx=".14"/><rect x="6" y="1" width=".86" height=".86" rx=".14"/><rect x="9" y="1" width=".86" height=".86" rx=".14"/><rect x="10" y="1" width=".86" height=".86" rx=".14"/><rect x="0" y="2" width=".86" height=".86" rx=".14"/><rect x="3" y="2" width=".86" height=".86" rx=".14"/><rect x="4" y="2" width=".86" height=".86" rx=".14"/><rect x="7" y="2" width=".86" height=".86" rx=".14"/><rect x="10" y="2" width=".86" height=".86" rx=".14"/><rect x="12" y="2" width=".86" height=".86" rx=".14"/><rect x="0" y="3" width=".86" height=".86" rx=".14"/><rect x="4" y="3" width=".86" height=".86" rx=".14"/><rect x="6" y="3" width=".86" height=".86" rx=".14"/><rect x="9" y="3" width=".86" height=".86" rx=".14"/><rect x="11" y="3" width=".86" height=".86" rx=".14"/><rect x="0" y="4" width=".86" height=".86" rx=".14"/><rect x="6" y="4" width=".86" height=".86" rx=".14"/><rect x="7" y="4" width=".86" height=".86" rx=".14"/><rect x="8" y="4" width=".86" height=".86" rx=".14"/><rect x="11" y="4" width=".86" height=".86" rx=".14"/><rect x="12" y="4" width=".86" height=".86" rx=".14"/><rect x="0" y="5" width=".86" height=".86" rx=".14"/><rect x="5" y="5" width=".86" height=".86" rx=".14"/><rect x="8" y="5" width=".86" height=".86" rx=".14"/><rect x="9" y="5" width=".86" height=".86" rx=".14"/><rect x="10" y="5" width=".86" height=".86" rx=".14"/><rect x="11" y="5" width=".86" height=".86" rx=".14"/><rect x="0" y="6" width=".86" height=".86" rx=".14"/><rect x="1" y="6" width=".86" height=".86" rx=".14"/><rect x="2" y="6" width=".86" height=".86" rx=".14"/><rect x="8" y="6" width=".86" height=".86" rx=".14"/><rect x="9" y="6" width=".86" height=".86" rx=".14"/><rect x="11" y="6" width=".86" height=".86" rx=".14"/><rect x="12" y="6" width=".86" height=".86" rx=".14"/><rect x="0" y="7" width=".86" height=".86" rx=".14"/><rect x="1" y="7" width=".86" height=".86" rx=".14"/><rect x="4" y="7" width=".86" height=".86" rx=".14"/><rect x="6" y="7" width=".86" height=".86" rx=".14"/><rect x="7" y="7" width=".86" height=".86" rx=".14"/><rect x="10" y="7" width=".86" height=".86" rx=".14"/><rect x="11" y="7" width=".86" height=".86" rx=".14"/><rect x="0" y="8" width=".86" height=".86" rx=".14"/><rect x="2" y="8" width=".86" height=".86" rx=".14"/><rect x="3" y="8" width=".86" height=".86" rx=".14"/><rect x="4" y="8" width=".86" height=".86" rx=".14"/><rect x="5" y="8" width=".86" height=".86" rx=".14"/><rect x="7" y="8" width=".86" height=".86" rx=".14"/><rect x="12" y="8" width=".86" height=".86" rx=".14"/><rect x="0" y="9" width=".86" height=".86" rx=".14"/><rect x="1" y="9" width=".86" height=".86" rx=".14"/><rect x="3" y="9" width=".86" height=".86" rx=".14"/><rect x="6" y="9" width=".86" height=".86" rx=".14"/><rect x="11" y="9" width=".86" height=".86" rx=".14"/><rect x="0" y="10" width=".86" height=".86" rx=".14"/><rect x="2" y="10" width=".86" height=".86" rx=".14"/><rect x="9" y="10" width=".86" height=".86" rx=".14"/><rect x="11" y="10" width=".86" height=".86" rx=".14"/><rect x="12" y="10" width=".86" height=".86" rx=".14"/><rect x="0" y="11" width=".86" height=".86" rx=".14"/><rect x="1" y="11" width=".86" height=".86" rx=".14"/><rect x="2" y="11" width=".86" height=".86" rx=".14"/><rect x="6" y="11" width=".86" height=".86" rx=".14"/><rect x="0" y="12" width=".86" height=".86" rx=".14"/><rect x="1" y="12" width=".86" height=".86" rx=".14"/><rect x="2" y="12" width=".86" height=".86" rx=".14"/><rect x="3" y="12" width=".86" height=".86" rx=".14"/><rect x="4" y="12" width=".86" height=".86" rx=".14"/><rect x="5" y="12" width=".86" height=".86" rx=".14"/><rect x="6" y="12" width=".86" height=".86" rx=".14"/><rect x="7" y="12" width=".86" height=".86" rx=".14"/><rect x="8" y="12" width=".86" height=".86" rx=".14"/><rect x="9" y="12" width=".86" height=".86" rx=".14"/><rect x="10" y="12" width=".86" height=".86" rx=".14"/><rect x="11" y="12" width=".86" height=".86" rx=".14"/><rect x="12" y="12" width=".86" height=".86" rx=".14"/></g><rect class="scanline" x="0" y="0" width=".3" height="13"/></svg><div class="regrow">Registered in the UAE</div><span class="stamp">Registered</span></div>
+</section>
+
+<section id="problem">
+<h2>The problem it solves</h2>
+<ul class="f">
+<li>Fake or unregistered medicines can look just like the real thing, and there is no quick way to check one.</li>
+<li>Rules for bringing medicine into the UAE are hard to find, and a medicine sold freely at home can be controlled here.</li>
+<li>Permits and amounts are confusing, and getting them wrong can cause trouble at the airport.</li>
+<li>When a medicine looks wrong, there is no simple way to report it.</li>
+</ul>
+<p style="margin-top:14px"><b>Asli puts the answer in one place.</b> Check a medicine, plan your trip, and report a problem, with a link to the official source for every answer.</p>
+</section>
+
+<section id="features">
+<h2>Features</h2>
+<p class="mute">Eight tools in one place. Choose one to open it, see what it does and how it works, and try it.</p>
+<div class="fgrid" id="fgrid"></div>
+<p class="small" style="margin-top:12px">This preview uses a small sample list and example answers, not the live official data.</p>
+</section>
+
+<section id="use">
+<h2>How to use it</h2>
+<ol>
+<li><b>Open Asli and tap Scan.</b> The home screen has one big button.</li>
+<li><b>Hold the phone over the barcode.</b> Asli reads it by itself.</li>
+<li><b>Read your answer.</b> One clear answer, and what was checked.</li>
+</ol>
+<p>If the answer is <b>Do not use</b> or <b>Ask a pharmacist</b>, keep the medicine and the receipt, do not take it, and tap <b>Report this medicine</b>.</p>
+<p>Open a feature from the Features section, follow the steps, and open the source links to check any answer yourself.</p>
+</section>
+
+<section id="means">
+<h2>What each answer means</h2>
+<p class="mute" style="margin:0 0 10px">When you scan or read a medicine</p>
+<div class="ans">
+<div class="a a-ok"><h3>Registered</h3><p>Product is in the UAE registry, not expired, no alert. This does not prove the medicine is genuine.</p></div>
+<div class="a a-warn"><h3>Ask a pharmacist</h3><p>Something is odd. Ask a pharmacist to check it before you use it.</p></div>
+<div class="a a-bad"><h3>Do not use</h3><p>Not registered, expired or recalled. Keep the medicine and report it.</p></div>
+<div class="a a-unk"><h3>Can’t verify</h3><p>Asli could not check this. Take it to a pharmacist.</p></div>
+</div>
+<p class="mute" style="margin:22px 0 10px">When you check a trip</p>
+<div class="ans sm">
+<div class="a a-ok"><h3>Allowed</h3><p>Not on the controlled list. Carry your prescription and keep the medicine in its original packaging.</p></div>
+<div class="a a-warn"><h3>Permit needed</h3><p>A controlled medicine. Get the import permit before you travel.</p></div>
+<div class="a a-bad"><h3>Do not bring</h3><p>It may not be allowed. Do not travel with it until the authority confirms in writing.</p></div>
+<div class="a a-unk"><h3>Not on our list</h3><p>This does not mean it is allowed. Check the official list.</p></div>
+</div>
+</section>
+
+<section id="plans">
+<h2>Plans</h2>
+<p class="mute">The basic checks are free for everyone. Pay monthly for more questions, more languages and tools for your family or business.</p>
+<div class="plans">
+<div class="plan"><h3>Free</h3><div class="price">AED 0</div><ul><li>Scan barcode and Medicine travel check</li><li>5 Ask Asli questions a month</li><li>English</li></ul><a class="btn alt" href="#features">Try it now</a></div>
+<div class="plan hl"><h3>Plus</h3><div class="price">AED 15 <span>/ month</span></div><ul><li>100 Ask Asli questions a month</li><li>Arabic, Urdu, Russian and Hindi</li><li>Unlimited My trip, with calendar reminders</li><li>Unlimited photo reading and quantity checks</li></ul><a class="btn" href="mailto:au.okundaye@gmail.com?subject=Asli%20Plus%20plan">Get Plus</a></div>
+<div class="plan"><h3>Family</h3><div class="price">AED 29 <span>/ month</span></div><ul><li>Everything in Plus</li><li>Up to 5 people</li><li>Shared trip and reminders</li></ul><a class="btn alt" href="mailto:au.okundaye@gmail.com?subject=Asli%20Family%20plan">Get Family</a></div>
+<div class="plan"><h3>Professional</h3><div class="price">AED 49 <span>/ month</span></div><ul><li>Everything in Plus</li><li>300 Ask Asli questions a month</li><li>Printable patient guides for permits and expiry</li><li>For one pharmacist or doctor, after a licence check</li></ul><a class="btn alt" href="mailto:au.okundaye@gmail.com?subject=Asli%20Professional%20plan">Ask about Professional</a></div>
+<div class="plan"><h3>Pharmacy</h3><div class="price">AED 150 <span>/ branch / month</span></div><ul><li>500 Ask Asli questions a month</li><li>QR code for your counter</li><li>Printable permit and expiry guide for staff</li></ul><a class="btn alt" href="mailto:au.okundaye@gmail.com?subject=Asli%20Pharmacy%20plan">Ask about Pharmacy</a></div>
+<div class="plan"><h3>Travel and relocation</h3><div class="price">From AED 500 <span>/ month</span></div><ul><li>Medicine travel check on your own website</li><li>Your logo and your link</li><li>1,000 Ask Asli questions a month</li><li>Client trip summaries</li></ul><a class="btn alt" href="mailto:au.okundaye@gmail.com?subject=Asli%20Travel%20and%20relocation%20plan">Ask about this plan</a></div>
+</div>
+<p class="small" style="margin:12px 0">Pay for a year and get two months free. Report a problem is always free.</p>
+<b>Compare plans</b>
+<div class="tscroll"><table class="cmp"><thead><tr><th>Feature</th><th>Free</th><th>Plus</th><th>Family</th><th>Professional</th><th>Pharmacy</th><th>Travel and relocation</th></tr></thead><tbody><tr class="gr"><th colspan="7" scope="colgroup">Check it</th></tr><tr><th scope="row">Scan barcode</th><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr><tr><th scope="row">Read from photo</th><td>5 a month</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr><tr><th scope="row">Ask Asli (AI)</th><td>5 a month</td><td>100 a month</td><td>100 per person</td><td>300 a month</td><td>500 a month</td><td>1,000 a month</td></tr><tr class="gr"><th colspan="7" scope="colgroup">Travel with it</th></tr><tr><th scope="row">Medicine travel check</th><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>On your own website</td></tr><tr><th scope="row">Permit assistant</th><td>View the steps</td><td>Saved checklist</td><td>Same for 5 people</td><td>Printable patient guide</td><td>Printable staff guide</td><td>Client guide</td></tr><tr><th scope="row">Quantity check</th><td>3 a month</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr><tr><th scope="row">My trip</th><td>2 medicines</td><td>Unlimited, calendar reminders</td><td>5 profiles</td><td>Unlimited, calendar reminders</td><td>Staff tools</td><td>Client trip summaries</td></tr><tr class="gr"><th colspan="7" scope="colgroup">Report it</th></tr><tr><th scope="row">Report a problem</th><td>Always free</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td><td>Free</td></tr><tr class="gr"><th colspan="7" scope="colgroup">More</th></tr><tr><th scope="row">Arabic, Urdu, Russian, Hindi</th><td>English only</td><td>All four</td><td>All four</td><td>All four</td><td>All four</td><td>All four</td></tr><tr><th scope="row">Licence check needed</th><td>No</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr class="pr"><th scope="row">Price per month</th><td>AED 0</td><td>AED 15</td><td>AED 29</td><td>AED 49</td><td>AED 150 per branch</td><td>From AED 500</td></tr></tbody></table></div>
+<p class="small" style="margin-top:12px">Prices are in UAE dirhams, billed monthly. Plan limits start when accounts and payments are switched on. Professional and Pharmacy plans need a licence check first. Asli never sells your medicine data and never takes payment to change an answer.</p>
+</section>
+
+<footer class="small">
+<p><b>If a permit is needed:</b> apply online with a UAE PASS login. The permit is free. Carry your prescription and a medical report with your name, the medicine, the quantity and your doctor's details. The usual limits are three months of controlled medicines and six months of other prescription medicines. If you have no permit, declare the medicine at the airport.</p>
+<p>Asli is not a doctor, a pharmacist or an official government service. A barcode check alone can never prove a medicine is genuine. In an emergency call 998.</p>
+</footer>
+<div class="followbar"><div class="fb-in"><span>Follow Asli:</span><div class="fb-icons" id="fsocial"></div></div></div>
+
+<dialog id="adlg" aria-labelledby="at"><div class="dh"><div><div class="dk">Account</div><h2 id="at">My account</h2></div><button id="ax" aria-label="Close">×</button></div><div class="db" id="ab"></div></dialog>
+<div id="printarea"></div>
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dh"><div><div class="dk" id="dk"></div><h2 id="dt"></h2></div><button id="dx" aria-label="Close">×</button></div>
+<div class="db">
+<p id="dw" class="dwhat"></p>
+<div class="dcols"><div><b>How it works</b><ol id="dh"></ol></div><div><b>Where the answer comes from</b><ul id="ds"></ul></div></div>
+<div id="tools">
+<div class="tool hide" id="tool-scan">
+<div class="phone" id="ph">
+<div id="s1">
+<svg class="code" viewBox="0 0 13 13" role="img" aria-label="Example 2D code on a medicine" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><rect x="0" y="0" width=".86" height=".86" rx=".14"/><rect x="2" y="0" width=".86" height=".86" rx=".14"/><rect x="4" y="0" width=".86" height=".86" rx=".14"/><rect x="6" y="0" width=".86" height=".86" rx=".14"/><rect x="8" y="0" width=".86" height=".86" rx=".14"/><rect x="10" y="0" width=".86" height=".86" rx=".14"/><rect x="12" y="0" width=".86" height=".86" rx=".14"/><rect x="0" y="1" width=".86" height=".86" rx=".14"/><rect x="1" y="1" width=".86" height=".86" rx=".14"/><rect x="3" y="1" width=".86" height=".86" rx=".14"/><rect x="5" y="1" width=".86" height=".86" rx=".14"/><rect x="6" y="1" width=".86" height=".86" rx=".14"/><rect x="9" y="1" width=".86" height=".86" rx=".14"/><rect x="10" y="1" width=".86" height=".86" rx=".14"/><rect x="0" y="2" width=".86" height=".86" rx=".14"/><rect x="3" y="2" width=".86" height=".86" rx=".14"/><rect x="4" y="2" width=".86" height=".86" rx=".14"/><rect x="7" y="2" width=".86" height=".86" rx=".14"/><rect x="10" y="2" width=".86" height=".86" rx=".14"/><rect x="12" y="2" width=".86" height=".86" rx=".14"/><rect x="0" y="3" width=".86" height=".86" rx=".14"/><rect x="4" y="3" width=".86" height=".86" rx=".14"/><rect x="6" y="3" width=".86" height=".86" rx=".14"/><rect x="9" y="3" width=".86" height=".86" rx=".14"/><rect x="11" y="3" width=".86" height=".86" rx=".14"/><rect x="0" y="4" width=".86" height=".86" rx=".14"/><rect x="6" y="4" width=".86" height=".86" rx=".14"/><rect x="7" y="4" width=".86" height=".86" rx=".14"/><rect x="8" y="4" width=".86" height=".86" rx=".14"/><rect x="11" y="4" width=".86" height=".86" rx=".14"/><rect x="12" y="4" width=".86" height=".86" rx=".14"/><rect x="0" y="5" width=".86" height=".86" rx=".14"/><rect x="5" y="5" width=".86" height=".86" rx=".14"/><rect x="8" y="5" width=".86" height=".86" rx=".14"/><rect x="9" y="5" width=".86" height=".86" rx=".14"/><rect x="10" y="5" width=".86" height=".86" rx=".14"/><rect x="11" y="5" width=".86" height=".86" rx=".14"/><rect x="0" y="6" width=".86" height=".86" rx=".14"/><rect x="1" y="6" width=".86" height=".86" rx=".14"/><rect x="2" y="6" width=".86" height=".86" rx=".14"/><rect x="8" y="6" width=".86" height=".86" rx=".14"/><rect x="9" y="6" width=".86" height=".86" rx=".14"/><rect x="11" y="6" width=".86" height=".86" rx=".14"/><rect x="12" y="6" width=".86" height=".86" rx=".14"/><rect x="0" y="7" width=".86" height=".86" rx=".14"/><rect x="1" y="7" width=".86" height=".86" rx=".14"/><rect x="4" y="7" width=".86" height=".86" rx=".14"/><rect x="6" y="7" width=".86" height=".86" rx=".14"/><rect x="7" y="7" width=".86" height=".86" rx=".14"/><rect x="10" y="7" width=".86" height=".86" rx=".14"/><rect x="11" y="7" width=".86" height=".86" rx=".14"/><rect x="0" y="8" width=".86" height=".86" rx=".14"/><rect x="2" y="8" width=".86" height=".86" rx=".14"/><rect x="3" y="8" width=".86" height=".86" rx=".14"/><rect x="4" y="8" width=".86" height=".86" rx=".14"/><rect x="5" y="8" width=".86" height=".86" rx=".14"/><rect x="7" y="8" width=".86" height=".86" rx=".14"/><rect x="12" y="8" width=".86" height=".86" rx=".14"/><rect x="0" y="9" width=".86" height=".86" rx=".14"/><rect x="1" y="9" width=".86" height=".86" rx=".14"/><rect x="3" y="9" width=".86" height=".86" rx=".14"/><rect x="6" y="9" width=".86" height=".86" rx=".14"/><rect x="11" y="9" width=".86" height=".86" rx=".14"/><rect x="0" y="10" width=".86" height=".86" rx=".14"/><rect x="2" y="10" width=".86" height=".86" rx=".14"/><rect x="9" y="10" width=".86" height=".86" rx=".14"/><rect x="11" y="10" width=".86" height=".86" rx=".14"/><rect x="12" y="10" width=".86" height=".86" rx=".14"/><rect x="0" y="11" width=".86" height=".86" rx=".14"/><rect x="1" y="11" width=".86" height=".86" rx=".14"/><rect x="2" y="11" width=".86" height=".86" rx=".14"/><rect x="6" y="11" width=".86" height=".86" rx=".14"/><rect x="0" y="12" width=".86" height=".86" rx=".14"/><rect x="1" y="12" width=".86" height=".86" rx=".14"/><rect x="2" y="12" width=".86" height=".86" rx=".14"/><rect x="3" y="12" width=".86" height=".86" rx=".14"/><rect x="4" y="12" width=".86" height=".86" rx=".14"/><rect x="5" y="12" width=".86" height=".86" rx=".14"/><rect x="6" y="12" width=".86" height=".86" rx=".14"/><rect x="7" y="12" width=".86" height=".86" rx=".14"/><rect x="8" y="12" width=".86" height=".86" rx=".14"/><rect x="9" y="12" width=".86" height=".86" rx=".14"/><rect x="10" y="12" width=".86" height=".86" rx=".14"/><rect x="11" y="12" width=".86" height=".86" rx=".14"/><rect x="12" y="12" width=".86" height=".86" rx=".14"/></g><rect class="scanline" x="0" y="0" width=".3" height="13"/></svg>
+<button class="btn" id="scan" style="width:100%">Scan barcode</button>
+</div>
+<div id="s2" class="hide"></div>
+</div>
+</div>
+<div class="tool hide" id="tool-travel">
+<div class="tcard">
+<label for="drug">Type a medicine name to see if you can bring it into the UAE</label>
+<input id="drug" autocomplete="off" placeholder="For example Lyrica, tramadol, Xanax">
+<button class="btn" id="go">Check this medicine</button>
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+<div class="small" style="margin-top:14px"><b>Recent checks</b><div id="hist">Nothing yet. Checks stay on this phone.</div></div>
+<p class="small">This list is a small sample, not the official list. Always confirm with the official list of controlled medicines.</p>
+</div>
+</div>
+<div class="tool hide" id="tool-search">
+<div class="tcard">
+<label for="q">Search a medicine or ask a question</label>
+<input id="q" autocomplete="off" placeholder="For example: Lyrica, or can I bring Lyrica to Dubai?">
+<button class="btn" id="qgo">Ask Asli</button>
+<p class="small" id="amode"></p>
+<p class="small">Answers in Arabic, Urdu, Hindi and Russian are part of the Plus plan.</p>
+<div id="qout"></div>
+<div id="aout"></div>
+<p class="small">Type a medicine name to see the facts, or ask a question in your own words. Asli uses official UAE sources only, shows a link to each one, and is not medical advice. This preview uses a small sample list.</p>
+</div>
+</div>
+<div class="tool hide" id="tool-permit">
+<div class="tcard">
+<ol class="chk">
+<li><label><input type="checkbox"> Find your medicine on the <a href="https://u.ae/en/information-and-services/health-and-fitness/drugs-and-controlled-medicines" target="_blank" rel="noopener">official list of controlled medicines</a>. Search by the generic name.</label></li>
+<li><label><input type="checkbox"> Ask your doctor for a prescription and a medical report. Both need your name, the medicine, the dose and the quantity, and the clinic stamp.</label></li>
+<li><label><input type="checkbox"> Apply for the free import permit on the <a href="https://www.ede.gov.ae/en" target="_blank" rel="noopener">Emirates Drug Establishment website</a>, under Issue of Permit to Import Medicines for Personal Use. Residents sign in with UAE PASS.</label></li>
+<li><label><input type="checkbox"> Pack the medicine in its original packaging. Carry the permit, prescription and report with you.</label></li>
+<li><label><input type="checkbox"> No permit? Declare the medicine at the airport, with the prescription and report.</label></li>
+</ol>
+<p class="small">The permit service moved to the Emirates Drug Establishment, so if an older page sends you on, follow it. Check the official page for current rules.</p>
+</div>
+</div>
+<div class="tool hide" id="tool-qty">
+<div class="tcard">
+<label for="qt" style="display:block;margin-top:8px">Type of medicine</label>
+<select id="qt"><option value="c">Controlled or narcotic medicine</option><option value="p">Prescription-only medicine</option></select>
+<label for="qpd">Tablets (or doses) you take per day</label>
+<input id="qpd" inputmode="numeric" placeholder="For example 2">
+<label for="qd">Days you need the medicine</label>
+<input id="qd" inputmode="numeric" placeholder="For example 60">
+<label for="qb">Tablets (or doses) you plan to bring</label>
+<input id="qb" inputmode="numeric" placeholder="For example 120">
+<button class="btn" id="qcheck">Check the amount</button>
+<div id="qres"></div>
+<p class="small">The official guide limits controlled medicines to three months of your need, and prescription-only medicines to six months. Confirm on the official page before you travel.</p>
+</div>
+</div>
+<div class="tool hide" id="tool-report">
+<div class="tcard">
+<label for="rn" style="display:block;margin-top:8px">Medicine name</label>
+<input id="rn" autocomplete="off">
+<label for="rb">Batch number (on the box)</label>
+<input id="rb" autocomplete="off">
+<label for="rx">Expiry date</label>
+<input id="rx" autocomplete="off" placeholder="For example 08/2028">
+<label for="rw">Where you bought it</label>
+<input id="rw" autocomplete="off">
+<label for="rt">What is wrong?</label>
+<input id="rt" autocomplete="off" placeholder="For example the box looks different">
+<button class="btn" id="rgo">Write my report</button>
+<p class="small">This opens an email to the Emirates Drug Establishment (info@ede.gov.ae) that you can read and edit before you send it. Asli does not save what you type. It is an email, not an official online submission. Keep the medicine and your receipt, and do not take it.</p>
+</div>
+</div>
+<div class="tool hide" id="tool-trip">
+<div class="tcard">
+<label for="td">Travel date (optional)</label><input id="td" type="date">
+<label for="tn">Medicine name</label><input id="tn" autocomplete="off" placeholder="For example Lyrica">
+<label for="tpd">Doses per day</label><input id="tpd" inputmode="numeric" placeholder="For example 2">
+<label for="tdd">Days you need it</label><input id="tdd" inputmode="numeric" placeholder="For example 60">
+<button class="btn" id="tadd">Add to my trip</button>
+<div id="tlist"></div><div id="tsum"></div>
+<button class="btn alt" id="tics">Add a permit reminder to my calendar</button> <button class="btn alt" id="tclr">Clear my trip</button>
+<p class="small">Saved only on this phone. Asli does not upload it.</p>
+</div>
+</div>
+<div class="tool hide" id="tool-photo">
+<div class="tcard">
+<label for="pf">Take or choose a photo of the medicine box</label>
+<input id="pf" type="file" accept="image/*" capture="environment">
+<div id="pstat" class="small"></div>
+<div id="pform" class="hide">
+<label for="pc">Code on the box (if Asli can read it)</label><input id="pc" autocomplete="off">
+<label for="pn">Medicine name</label><input id="pn" autocomplete="off">
+<label for="pb">Batch number</label><input id="pb" autocomplete="off">
+<label for="pe">Expiry date (month/year)</label><input id="pe" autocomplete="off" placeholder="For example 08/2028">
+<div id="pres"></div>
+<button class="btn" id="psearch">Search this medicine</button> <button class="btn alt" id="ptravel">Can I bring it?</button>
+<p class="small">Check what Asli read and fix anything that is wrong. The photo stays on your phone.</p>
+</div>
+</div>
+</div>
+</div>
+<p class="small" id="dn" style="margin-top:12px"></p>
+</div>
+</dialog>
+<script>
+var LIST=[
+{n:["tramadol","tramal"],s:"permit",t:"Tramadol is a controlled medicine."},
+{n:["codeine","co-codamol"],s:"permit",t:"Codeine is a controlled medicine."},
+{n:["diazepam","valium"],s:"permit",t:"Diazepam is a controlled medicine."},
+{n:["alprazolam","xanax"],s:"permit",t:"Alprazolam is a controlled medicine."},
+{n:["zolpidem","ambien","stilnox"],s:"permit",t:"Zolpidem is a controlled medicine."},
+{n:["pregabalin","lyrica"],s:"permit",t:"Pregabalin is a controlled medicine."},
+{n:["methylphenidate","ritalin","concerta"],s:"permit",t:"Methylphenidate is a controlled medicine."},
+{n:["morphine"],s:"permit",t:"Morphine is a narcotic."},
+{n:["oxycodone","oxycontin"],s:"permit",t:"Oxycodone is a narcotic."},
+{n:["amphetamine","adderall"],s:"check",t:"Amphetamines can be prohibited. Do not travel with it before the authority confirms in writing."},
+{n:["paracetamol","panadol"],s:"free",t:"Paracetamol is not on the sample controlled list."},
+{n:["ibuprofen","brufen"],s:"free",t:"Ibuprofen is not on the sample controlled list."},
+{n:["amoxicillin","augmentin"],s:"free",t:"Amoxicillin is not on the sample controlled list. It is prescription only, so carry your prescription."}
+];
+var L={list:"https://u.ae/en/information-and-services/health-and-fitness/drugs-and-controlled-medicines",permit:"https://www.ede.gov.ae/en",ede:"https://www.ede.gov.ae/en"};
+function a(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'}
+function steps(k){var h='<div class="next"><h3>What to do next</h3>';
+if(k=="permit")h+='<ol><li>Find your exact medicine on the '+a(L.list,"official list of controlled medicines")+' (search by the generic name).</li><li>Ask your doctor for a prescription and a medical report with your name, the medicine, the quantity and the doctor and clinic details.</li><li>Apply for the free import permit on the '+a(L.permit,"permit page")+' with your UAE PASS login. Medicine services have moved to the Emirates Drug Establishment, so if the page sends you on, use '+a(L.ede,"ede.gov.ae")+'.</li><li>When you travel, carry the permit, the prescription, the report and the medicine in its original packaging. Declare it at the airport.</li></ol><p><b>How to get it in the UAE instead:</b> a UAE-licensed doctor has to prescribe it, and you buy it from a licensed pharmacy. Do not buy it online or from social media sellers.</p>';
+else if(k=="check")h+='<ol><li>Do not bring it until the authority confirms in writing.</li><li>Email the Emirates Drug Establishment at <a href="mailto:info@ede.gov.ae">info@ede.gov.ae</a> with the medicine name, strength and quantity, and ask if it can be imported.</li><li>Ask your doctor about an alternative that is allowed, or a UAE-licensed doctor about getting treatment locally.</li></ol><p>Official list: '+a(L.list,"u.ae controlled medicines")+'</p>';
+else if(k=="free")h+='<ol><li>Carry your prescription and keep the medicine in its original packaging.</li><li>Bring only what you need for your trip. Six months is the usual maximum for prescription medicines.</li><li>If you are unsure, check the '+a(L.list,"official list")+' or email <a href="mailto:info@ede.gov.ae">info@ede.gov.ae</a>.</li></ol><p><b>How to get it in the UAE:</b> buy it from a licensed pharmacy. A prescription is needed for prescription-only medicines.</p>';
+else h+='<ol><li>Search the '+a(L.list,"official list of controlled medicines")+' by the generic name (the active ingredient on the label).</li><li>Still unsure? Email <a href="mailto:info@ede.gov.ae">info@ede.gov.ae</a> with the medicine name, strength and quantity.</li><li>Do not travel with it until you are sure.</li></ol>';
+return h+'</div>'}
+var MAP={permit:["warn","Permit needed"],check:["bad","Do not bring"],free:["ok","Allowed"]};
+var $=function(i){return document.getElementById(i)};
+function run(q){q=(q||$("drug").value).trim().toLowerCase();var o=$("out");$("drug").value=q;
+if(!q){o.innerHTML='<div class="res unk"><h3>Type a name</h3><p>Enter the name of your medicine first.</p></div>';return}
+var h=LIST.filter(function(b){return b.n.some(function(x){return q.indexOf(x)>-1||x.indexOf(q)>-1})})[0],m,ti;
+if(h){m=MAP[h.s][0];ti=MAP[h.s][1];o.innerHTML='<div class="res '+m+'"><h3>'+ti+'</h3><p>'+h.t+'</p><p class="small">Sample list only. Confirm with the official list before you travel.</p></div>'+steps(h.s)}
+else{ti="Not on our list";o.innerHTML='<div class="res unk"><h3>Not on our list</h3><p>That does not mean it is allowed. Search the official list of controlled medicines by the generic name before you travel.</p></div>'+steps("unk")}
+save(q+" \u2013 "+ti)}
+function save(t){try{var h=JSON.parse(localStorage.getItem("asli_h")||"[]");h.unshift({t:t,d:new Date().toLocaleDateString("en-GB")});h=h.slice(0,6);localStorage.setItem("asli_h",JSON.stringify(h));draw(h)}catch(e){}}
+function draw(h){$("hist").innerHTML=h.length?h.map(function(x){return"<div>"+x.t+" ("+x.d+")</div>"}).join(""):"Nothing yet. Checks stay on this phone."}
+try{draw(JSON.parse(localStorage.getItem("asli_h")||"[]"))}catch(e){}
+$("go").onclick=function(){run()};
+$("drug").addEventListener("keydown",function(e){if(e.key==="Enter")run()});
+["Lyrica","Tramadol","Xanax","Paracetamol"].forEach(function(n){var b=document.createElement("button");b.textContent=n;b.onclick=function(){run(n)};$("chips").appendChild(b)});
+
+var EX=[{c:"ok",t:"Registered",d:"Product is in the UAE registry, not expired, no alert. This does not prove the medicine is genuine.",r:["Yes","Not expired","None found"]},{c:"warn",t:"Ask a pharmacist",d:"Something is odd. Ask a pharmacist to check it before you use it.",r:["Yes","Expires soon","None found"]},{c:"bad",t:"Do not use",d:"Not registered, expired or recalled. Keep the medicine and report it.",r:["No","Expired","Alert found"]},{c:"unk",t:"Can\u2019t verify",d:"Asli could not check this. Take it to a pharmacist.",r:["Not found","Unknown","Unknown"]}],ei=0;
+function build(e){var L=["Registered","Expiry","Alerts"],h='<div class="logo">Asli</div><h3 class="yh">Your answer</h3><div class="ans"><div class="a a-'+e.c+'"><h3>'+e.t+'</h3><p>'+e.d+'</p></div></div><div class="rows">';
+for(var i=0;i<3;i++)h+='<div><span>'+L[i]+'</span><span>'+e.r[i]+'</span></div>';
+h+='</div>';
+if(e.c=="bad")h+='<p><a href="mailto:info@ede.gov.ae?subject='+encodeURIComponent("Suspected medicine problem")+'">Report this medicine</a> (opens an email you review first)</p>';
+return h+'<button class="btn alt" id="again">Scan another</button>'}
+$("scan").onclick=function(){var e=EX[ei++%4],ph=$("ph");ph.classList.remove("scanning");void ph.offsetWidth;ph.classList.add("scanning");setTimeout(function(){ph.classList.remove("scanning");$("s1").classList.add("hide");$("s2").innerHTML=build(e);$("s2").classList.remove("hide")},700)};
+$("s2").onclick=function(ev){if(ev.target.id=="again"){$("s2").classList.add("hide");$("s1").classList.remove("hide")}};
+$("lang").onchange=function(){if(this.value!="en"){this.value="en";$("langnote").classList.remove("hide")}};
+$("langx").onclick=function(){$("langnote").classList.add("hide")};
+
+var SD=[
+{n:["panadol","paracetamol"],g:"Paracetamol (Panadol)",reg:1,c:"free"},{n:["augmentin","amoxicillin"],g:"Amoxicillin and clavulanate (Augmentin)",reg:1,c:"free"},{n:["brufen","ibuprofen"],g:"Ibuprofen (Brufen)",reg:1,c:"free"},{n:["panto-denk","pantoprazole"],g:"Pantoprazole (Panto-Denk)",reg:1,c:"free"},{n:["ventolin","salbutamol"],g:"Salbutamol (Ventolin)",reg:1,c:"free"},
+{n:["tramadol","tramal"],g:"Tramadol",c:"permit"},{n:["codeine","co-codamol"],g:"Codeine",c:"permit"},{n:["diazepam","valium"],g:"Diazepam (Valium)",c:"permit"},{n:["alprazolam","xanax"],g:"Alprazolam (Xanax)",c:"permit"},{n:["zolpidem","ambien","stilnox"],g:"Zolpidem (Ambien)",c:"permit"},{n:["pregabalin","lyrica"],g:"Pregabalin (Lyrica)",c:"permit"},{n:["methylphenidate","ritalin","concerta"],g:"Methylphenidate (Ritalin)",c:"permit"},{n:["morphine"],g:"Morphine",c:"permit"},{n:["oxycodone","oxycontin"],g:"Oxycodone",c:"permit"},{n:["amphetamine","adderall"],g:"Amphetamine (Adderall)",c:"check"}];
+var CT={free:"Not on the sample controlled list",permit:"Controlled: permit needed",check:"May not be allowed: confirm in writing"};
+function lk(u,t){return '<li><a href="'+u+'" target="_blank" rel="noopener">'+t+'</a></li>'}
+function srcList(c){var h='<div class="src"><b>Sources</b><ul>'+lk("https://services.ede.gov.ae/drugdirectory","EDE Drug Directory: UAE registration")+lk(L.list,"UAE official list of controlled medicines (u.ae)");if(c=="permit"||c=="check")h+=lk(L.permit,"Emirates Drug Establishment: import permit service");h+=lk(L.ede,"Emirates Drug Establishment: alerts and notices");return h+'</ul></div>'}
+function qsearch(){var q=$("q").value.trim().toLowerCase(),o=$("qout");
+if(!q){o.innerHTML='<div class="res unk"><h3>Type a name</h3><p>Enter a medicine name first.</p></div>';return}
+var h=SD.filter(function(d){return d.n.some(function(x){return q.indexOf(x)>-1||x.indexOf(q)>-1})})[0];
+if(!h){o.innerHTML='<div class="sres"><h3>Not in our sample</h3><p>That does not mean it is safe or allowed. Search these official sources yourself.</p>'+srcList("permit")+'</div>';return}
+o.innerHTML='<div class="sres"><h3>'+h.g+'</h3><p class="small" style="margin:0 0 6px">Asli matched "'+q.replace(/[<>&"]/g,"")+'" to this medicine.</p><div class="row"><span>UAE registration</span><span>'+(h.reg?"Registered (sample)":"Check the EDE directory")+'</span></div><div class="row"><span>Bringing it into the UAE</span><span>'+CT[h.c]+'</span></div><div class="row"><span>Alerts</span><span>None in our sample</span></div>'+srcList(h.c)+'<p class="small" style="margin:10px 0 0">Sample data. Open each source to confirm. This is information, not medical advice.</p>'+fuChips()+'</div>'}
+function route(){var q=$("q").value.trim();$("qout").innerHTML="";$("aout").innerHTML="";if(!q){$("qout").innerHTML='<div class="res unk"><h3>Type a name or a question</h3></div>';return}var g=window.guard(q);if(g){$("qout").innerHTML=g;return}
+if(q.split(/\s+/).length<=3&&q.indexOf("?")<0)qsearch();else window.askAsli(q)}
+$("qgo").onclick=route;$("q").addEventListener("keydown",function(e){if(e.key==="Enter")route()});
+
+$("qcheck").onclick=function(){var t=$("qt").value,pd=parseFloat($("qpd").value),d=parseFloat($("qd").value),b=parseFloat($("qb").value),o=$("qres");
+if(!(pd>0)||!(d>0)||!(b>=0)){o.innerHTML='<div class="res unk"><h3>Fill in all three boxes</h3><p>Enter numbers for tablets per day, days you need and tablets you plan to bring.</p></div>';return}
+var lim=t=="c"?90:180,days=Math.min(d,lim),max=Math.floor(pd*days),name=t=="c"?"three months":"six months";
+var src='<div class="src"><b>Source</b><ul><li><a href="https://ede.gov.ae/documents/61005/62137/Issue+of+Permit+to+Import+Medicines+for+Personal+Use+-+Infographic+-+Issue+of+Permit+to+Import+Medicines+for+Personal+Use+-+PDF+380KB.pdf/4cfd4a92-779d-0d4a-dac6-43494354d25c?t=1727314842159" target="_blank" rel="noopener">Official guide: Issue of Permit to Import Medicines for Personal Use (EDE)</a></li></ul></div>';
+if(b<=max)o.innerHTML='<div class="res ok"><h3>Within the limit</h3><p>You need about '+Math.floor(pd*d)+' for '+d+' days. The most you can bring is '+max+' ('+days+' days, the limit being '+name+'). You plan to bring '+b+'.</p></div>'+src;
+else o.innerHTML='<div class="res bad"><h3>Over the limit</h3><p>The most you can bring is '+max+' ('+days+' days, the limit being '+name+'). You plan to bring '+b+'. Reduce it by '+Math.ceil(b-max)+'.</p></div>'+src}
+$("rgo").onclick=function(){var v=function(i){return $(i).value.trim()||"(not given)"};var body="Medicine name: "+v("rn")+"\nBatch number: "+v("rb")+"\nExpiry date: "+v("rx")+"\nWhere bought: "+v("rw")+"\nWhat is wrong: "+v("rt")+"\n\nI have kept the medicine and the receipt and I am not taking it.";location.href="mailto:info@ede.gov.ae?subject="+encodeURIComponent("Suspected medicine problem")+"&body="+encodeURIComponent(body)};
+
+var FE=[
+{k:"scan",t:"Scan barcode",d:"Scan the barcode on a medicine and see if it is registered, in date and free of alerts.",w:"Reads the code on a medicine and gives you one clear answer, with the reasons behind it.",h:["Scan the code on the medicine.","Asli checks registration, expiry and alerts against official records.","You get one of four answers, with the result of each check."],s:[["EDE Drug Directory","https://services.ede.gov.ae/drugdirectory"],["Emirates Drug Establishment notices","https://www.ede.gov.ae/en"]],n:"Example answers only in this preview. A code check can never prove a medicine is genuine."},
+{k:"travel",t:"Medicine travel check",d:"Type a medicine name to see if you can bring it into the UAE.",w:"Tells you if a medicine is allowed, needs a permit, or should not be brought, and what to do next.",h:["Type a brand or generic name.","Asli matches it to the official list of controlled medicines.","You get an answer and the steps to follow."],s:[["UAE official list of controlled medicines (u.ae)","https://u.ae/en/information-and-services/health-and-fitness/drugs-and-controlled-medicines"],["Emirates Drug Establishment","https://www.ede.gov.ae/en"]],n:"Sample list of 13 medicines. Always confirm with the official list before you travel."},
+{k:"search",t:"Ask Asli",d:"Search a medicine or ask a question, and get answers from official UAE sources with a link to each source.",w:"One box for your medicine questions. Type a name to see the facts, or ask in your own words. Every answer links to its official source.",h:["Type a medicine name, or ask a question in your own words.","Asli looks only in official UAE sources, not random websites.","You see the answer and a link to each official source."],s:[["EDE Drug Directory","https://services.ede.gov.ae/drugdirectory"],["UAE controlled medicines list (u.ae)","https://u.ae/en/information-and-services/health-and-fitness/drugs-and-controlled-medicines"],["Emirates Drug Establishment","https://www.ede.gov.ae/en"]],n:"Preview mode: sample list and sample answers. Information only, not medical advice."},
+{k:"permit",t:"Permit assistant",d:"Step-by-step help to get the free import permit for controlled medicines.",w:"Walks you through getting approval before you travel with a controlled medicine.",h:["Check your medicine on the official list.","Get a prescription and a medical report.","Apply on the Emirates Drug Establishment website, then carry your documents."],s:[["Emirates Drug Establishment","https://www.ede.gov.ae/en"],["UAE controlled medicines list (u.ae)","https://u.ae/en/information-and-services/health-and-fitness/drugs-and-controlled-medicines"]],n:"The permit service moved to the Emirates Drug Establishment. Check the official page for current rules."},
+{k:"qty",t:"Quantity check",d:"Check that the amount you plan to bring is within the official limit.",w:"Compares the amount of medicine you plan to carry with the official limit for travellers.",h:["Choose controlled or prescription-only.","Enter your daily dose, days needed and amount you plan to bring.","Asli says if you are within the limit, or how much to remove."],s:[["Official guide: Issue of Permit to Import Medicines for Personal Use (EDE)","https://ede.gov.ae/documents/61005/62137/Issue+of+Permit+to+Import+Medicines+for+Personal+Use+-+Infographic+-+Issue+of+Permit+to+Import+Medicines+for+Personal+Use+-+PDF+380KB.pdf/4cfd4a92-779d-0d4a-dac6-43494354d25c?t=1727314842159"]],n:"Limits used: three months of your need for controlled medicines, six months for prescription-only. Confirm on the official page."},
+{k:"report",t:"Report a problem",d:"Write a clear report to the health authority. You review it before you send it.",w:"Helps you report a medicine that looks wrong, with the details the authority needs.",h:["Fill in the medicine name, batch, expiry and what is wrong.","Asli opens an email addressed to the Emirates Drug Establishment.","You read and edit it, then send it."],s:[["Emirates Drug Establishment","https://www.ede.gov.ae/en"]],n:"Asli does not save what you type. This is an email, not an official online submission."},
+{k:"photo",t:"Read from photo",d:"Take a photo of a medicine box and Asli reads the name, batch and expiry for you.",w:"Reads the text on a medicine box from a photo, so you can check it with the other tools without typing.",h:["Take or choose a photo of the box.","Asli reads the text on your phone. The photo is not uploaded or saved.","Check the name, batch and expiry, fix anything wrong, then search the medicine or check it for travel."],s:[["EDE Drug Directory","https://services.ede.gov.ae/drugdirectory"],["Emirates Drug Establishment","https://www.ede.gov.ae/en"]],n:"Reading a photo can make mistakes, so always check the details. A photo can never prove a medicine is genuine."},
+{k:"trip",t:"My trip",d:"Save your medicines for a trip and see which need a permit, with a reminder.",w:"Keeps your travel medicines in one place and tells you which need a permit and whether your amounts are within the limit.",h:["Add each medicine, your daily dose and the days you need it.","Asli checks each one against the official list and limits.","See a summary, and add a permit reminder to your calendar."],s:[["UAE controlled medicines list (u.ae)","https://u.ae/en/information-and-services/health-and-fitness/drugs-and-controlled-medicines"],["Emirates Drug Establishment","https://www.ede.gov.ae/en"]],n:"Saved only on this phone. This preview uses a small sample list."}];
+(function(){var g=document.getElementById("fgrid"),dlg=document.getElementById("dlg");
+var GR=window.GR=[{t:"Check it",k:["scan","photo","search"]},{t:"Travel with it",k:["travel","permit","qty","trip"]},{t:"Report it",k:["report"]}],n=0;
+GR.forEach(function(gr){var h=document.createElement("div");h.className="ghead";h.innerHTML="<b>"+gr.t+"</b><span>"+gr.k.length+(gr.k.length===1?" tool":" tools")+"</span>";g.appendChild(h);
+gr.k.forEach(function(k){var f=FE.filter(function(x){return x.k===k})[0];n++;var b=document.createElement("button");b.className="fcard";b.setAttribute("data-f",f.k);b.innerHTML='<span class="num">0'+n+'</span><h3>'+f.t+'</h3><p>'+f.d+'</p><span class="open">Open \u2192</span>';b.onclick=function(){openF(f)};g.appendChild(b)})});
+window.openF=function(k){var f=FE.filter(function(x){return x.k===k})[0];openF(f)};
+(function(){function bind(id,k){var el=document.getElementById(id);if(!el)return;el.addEventListener("click",function(e){e.preventDefault();if(window.openF)window.openF(k);});}
+bind("hero-scan","scan");bind("hero-search","search");})();
+function openF(f){document.getElementById("dk").textContent="Feature";document.getElementById("dt").textContent=f.t;document.getElementById("dw").textContent=f.w;
+document.getElementById("dh").innerHTML=f.h.map(function(x){return"<li>"+x+"</li>"}).join("");
+document.getElementById("ds").innerHTML=f.s.map(function(x){return'<li><a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a></li>'}).join("");
+document.getElementById("dn").textContent=f.n;
+document.querySelectorAll("#tools .tool").forEach(function(t){t.classList.toggle("hide",t.id!=="tool-"+f.k)});
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");dlg.scrollTop=0}
+document.getElementById("dx").onclick=function(){dlg.close?dlg.close():dlg.removeAttribute("open")};
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()})})();
+
+(function(){var $=function(i){return document.getElementById(i)};
+function loadLib(cb,err){if(window.Tesseract)return cb();var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";sc.onload=cb;sc.onerror=err;document.head.appendChild(sc)}
+function parse(t){var T=t.replace(/\s+/g," "),o={n:"",b:"",e:""},m;
+m=T.match(/(?:EXP(?:IRY)?\.?(?:\s*DATE)?|USE BEFORE)\s*[:\.\-]?\s*([0-9]{1,2}\s*[\/\-\.]\s*[0-9]{2,4}|[A-Za-z]{3}[\s\-\.]*[0-9]{2,4})/i);if(m)o.e=m[1].replace(/\s+/g,"");
+m=T.match(/(?:BATCH(?:\s*NO\.?)?|B\.?\s?NO\.?|LOT)\s*[:\.\-]?\s*([A-Z0-9\-]{4,})/i);if(m)o.b=m[1];
+var low=T.toLowerCase();for(var i=0;i<SD.length;i++){var h=SD[i].n.filter(function(x){return x.length>=4&&low.indexOf(x)>-1})[0];if(h){o.n=h;break}}
+return o}
+function expMsg(e){var m=e.match(/^([0-9]{1,2})[\/\-\.]([0-9]{2,4})$/);if(!m)return"";var mo=parseInt(m[1],10),y=parseInt(m[2],10);if(y<100)y+=2000;if(mo<1||mo>12)return"";var d=new Date(y,mo,0);return d<new Date()?'<div class="res bad"><h3>Out of date</h3><p>This medicine expired in '+m[1]+'/'+y+'. Do not use it.</p></div>':'<div class="res ok"><h3>In date</h3><p>Expiry '+m[1]+'/'+y+'.</p></div>'}
+function show(o){$("pform").classList.remove("hide");$("pn").value=o.n;$("pb").value=o.b;$("pe").value=o.e;$("pres").innerHTML=expMsg(o.e)}
+$("pe").addEventListener("input",function(){$("pres").innerHTML=expMsg(this.value.trim())});
+$("pf").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;$("pstat").textContent="Reading the photo on your phone. This can take a few seconds.";
+loadLib(function(){Tesseract.recognize(f,"eng").then(function(r){var o=parse(r.data.text||"");$("pstat").textContent=(o.n||o.b||o.e)?"Here is what Asli read. Please check it.":"Asli could not read much from this photo. Type the details below, or try a clearer photo.";show(o)}).catch(function(){$("pstat").textContent="Asli could not read this photo. Type the details below.";show({n:"",b:"",e:""})})},function(){$("pstat").textContent="Photo reading is not available on this connection. Type the details below.";show({n:"",b:"",e:""})})});
+$("psearch").onclick=function(){var v=$("pn").value.trim();window.openF("search");$("q").value=v;if(v)qsearch()};
+$("ptravel").onclick=function(){var v=$("pn").value.trim();window.openF("travel");$("drug").value=v;if(v)run(v)}})();
+
+(function(){var ASK_ENDPOINT="/.netlify/functions/ask";
+var $=function(i){return document.getElementById(i)};
+var OFF={dir:["EDE Drug Directory","https://services.ede.gov.ae/drugdirectory"],list:["UAE official list of controlled medicines (u.ae)","https://u.ae/en/information-and-services/health-and-fitness/drugs-and-controlled-medicines"],ede:["Emirates Drug Establishment","https://www.ede.gov.ae/en"]};
+var DEMO=[{k:/lyrica|pregabalin/i,a:"Pregabalin (Lyrica) is a controlled medicine in the UAE. You need approval before you bring it, and the amount is limited to your need, up to three months. Confirm on the official page.",s:[OFF.list,OFF.ede]},{k:/tramadol|tramal|codeine|diazepam|valium|xanax|alprazolam/i,a:"This medicine is on the controlled list, so you need a permit before you bring it into the UAE. Carry your prescription and medical report. Confirm on the official page.",s:[OFF.list,OFF.ede]},{k:/permit|bring|travel|airport|customs/i,a:"Controlled medicines need a free import permit from the Emirates Drug Establishment before you travel. Prescription-only medicines are limited to six months of your need. Confirm on the official page.",s:[OFF.list,OFF.ede]},{k:/regist|recall|alert|fake|expired/i,a:"You can check whether a medicine is registered in the EDE Drug Directory, and the Emirates Drug Establishment publishes alerts and recalls. Confirm on the official page.",s:[OFF.dir,OFF.ede]}];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(a,s,demo){var h='<div class="sres"><p class="ans-text" style="margin:0 0 8px">'+esc(a)+'</p>';if(s&&s.length)h+='<div class="src"><b>Sources</b><ul>'+s.map(function(x){return'<li><a href="'+esc(x[1]||x.url)+'" target="_blank" rel="noopener">'+esc(x[0]||x.title)+'</a></li>'}).join("")+'</ul></div>';
+return h+'<p class="small" style="margin:10px 0 0">'+(demo?"Preview answer from a sample list. No AI is connected yet. ":"")+'Information only, not medical advice.</p>'+(window.fuChips?window.fuChips():"")+'</div>'}
+$("amode").textContent=ASK_ENDPOINT?"Answers come only from official UAE sources, and each links to its source.":"Preview mode: sample answers, no AI connected yet.";
+window.askAsli=function(q){var o=$("aout");
+if(!ASK_ENDPOINT){var d=DEMO.filter(function(x){return x.k.test(q)})[0];o.innerHTML=d?render(d.a,d.s,true):render("No official source found in this preview. Please check the official pages.",[OFF.dir,OFF.list,OFF.ede],true);return}
+o.innerHTML='<p class="small">Looking in official sources\u2026</p>';
+fetch(ASK_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q})}).then(function(r){return r.json()}).then(function(j){if(j.error)throw 0;o.innerHTML=render(j.answer,j.sources,false)}).catch(function(){o.innerHTML='<div class="res unk"><h3>Could not answer</h3><p>The answer service is not available. Try the search above, or check the official pages.</p></div>'})};
+})();
+
+function fuChips(){return '<div class="chips"><button data-fu="permit">Do I need a permit?</button><button data-fu="qty">How much can I bring?</button><button data-fu="trip">Add to my trip</button><button data-fu="report">Report a problem</button></div>'}
+window.fuChips=fuChips;
+document.addEventListener("click",function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute("data-fu");if(!k)return;var q=document.getElementById("q").value.trim();window.openF(k);if(k==="trip"&&q&&q.split(/\s+/).length<=3)document.getElementById("tn").value=q});
+(function(){var $=function(i){return document.getElementById(i)},KEY="asli_trip";
+function load(){try{var t=JSON.parse(localStorage.getItem(KEY)||"null");return t&&t.items?t:{date:"",items:[]}}catch(e){return{date:"",items:[]}}}
+function save(t){try{localStorage.setItem(KEY,JSON.stringify(t))}catch(e){}}
+function find(q){q=q.toLowerCase();return SD.filter(function(d){return d.n.some(function(x){return q.indexOf(x)>-1||x.indexOf(q)>-1})})[0]}
+function line(it){var h=find(it.n),pd=it.pd,d=it.d;if(!h)return{k:"unk",name:it.n,t:"Not on our list. Check the official list."};
+if(h.c==="free")return{k:"free",name:h.g,t:"No permit needed (sample list)"};
+if(h.c==="check")return{k:"permit",name:h.g,t:"May not be allowed. Confirm in writing first."};
+var need=Math.floor(pd*d),max=Math.floor(pd*Math.min(d,90));return{k:"permit",name:h.g,t:d>90?"Permit needed. Bring no more than "+max+" doses (three months).":"Permit needed. "+need+" doses is within the limit."}}
+function draw(){var t=load();$("td").value=t.date||"";var L=$("tlist"),S=$("tsum");
+if(!t.items.length){L.innerHTML="";S.innerHTML="";return}
+var c={permit:0,free:0,unk:0};L.innerHTML=t.items.map(function(it,i){var r=line(it);c[r.k]++;return'<div class="trow"><span>'+r.name.replace(/[<>&]/g,"")+'<br><button class="alt" data-rm="'+i+'" style="border:0;background:none;color:#a53124;cursor:pointer;padding:0;font:inherit;font-size:14px">Remove</button></span><span>'+r.t+'</span></div>'}).join("");
+S.innerHTML='<div class="res '+(c.permit?"warn":"ok")+'"><h3>'+t.items.length+(t.items.length===1?" medicine":" medicines")+'</h3><p>'+c.permit+' need a permit or care, '+c.free+' do not need one, '+c.unk+' not on our list.</p></div>'}
+$("tadd").onclick=function(){var n=$("tn").value.trim(),pd=parseFloat($("tpd").value),d=parseFloat($("tdd").value);if(!n||!(pd>0)||!(d>0)){$("tsum").innerHTML='<div class="res unk"><h3>Fill in all three boxes</h3><p>Enter the medicine name, doses per day and days you need it.</p></div>';return}
+var t=load();t.date=$("td").value||t.date;t.items.push({n:n,pd:pd,d:d});save(t);$("tn").value="";$("tpd").value="";$("tdd").value="";draw()};
+$("td").addEventListener("change",function(){var t=load();t.date=this.value;save(t)});
+$("tlist").addEventListener("click",function(e){var i=e.target.getAttribute&&e.target.getAttribute("data-rm");if(i===null||i===undefined)return;var t=load();t.items.splice(parseInt(i,10),1);save(t);draw()});
+$("tclr").onclick=function(){save({date:"",items:[]});draw()};
+$("tics").onclick=function(){var t=load();if(!t.date){$("tsum").innerHTML='<div class="res unk"><h3>Add a travel date first</h3><p>Pick your travel date at the top.</p></div>';return}
+var d=new Date(t.date+"T00:00:00");d.setDate(d.getDate()-14);var p=function(n){return(n<10?"0":"")+n},ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),now=new Date(),st=now.getFullYear()+p(now.getMonth()+1)+p(now.getDate())+"T000000Z";
+var ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Asli//EN\r\nBEGIN:VEVENT\r\nUID:asli-trip-"+Date.now()+"@asli\r\nDTSTAMP:"+st+"\r\nDTSTART;VALUE=DATE:"+ds+"\r\nSUMMARY:Apply for your medicine import permit (Asli)\r\nDESCRIPTION:Your trip is on "+t.date+". Check the Emirates Drug Establishment website for the import permit before you travel.\r\nEND:VEVENT\r\nEND:VCALENDAR";
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="asli-permit-reminder.ics";document.body.appendChild(a);a.click();a.remove()};
+draw();
+$("pf").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f||!window.BarcodeDetector||!window.createImageBitmap)return;
+try{var det=new BarcodeDetector({formats:["data_matrix","qr_code","code_128","ean_13"]});createImageBitmap(f).then(function(b){return det.detect(b)}).then(function(r){if(r.length)$("pc").value=r[0].rawValue}).catch(function(){})}catch(e){}})})();
+
+(function(){/* Paste each account address between the quotes when it is live. Until then the icon shows but does not open anything. */
+var SOCIAL={Instagram:"",TikTok:"",Facebook:"",YouTube:""},ICONS={"Instagram": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z\"/></svg>", "TikTok": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16.6 2h-3.2v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.1 6.1 0 1 0 5.2 6.1V8.7a7.6 7.6 0 0 0 4.4 1.4V6.9a4.4 4.4 0 0 1-4.4-4.9Z\"/></svg>", "Facebook": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.3h2.800V22h3.100Z\"/></svg>", "YouTube": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800ZM10 15V9l5.200 3L10 15Z\"/></svg>"};
+var box=document.getElementById("fsocial");Object.keys(SOCIAL).forEach(function(k){var u=SOCIAL[k],a=document.createElement("a");a.setAttribute("aria-label",k);a.innerHTML=ICONS[k];if(u){a.href=u;a.target="_blank";a.rel="noopener"}else{a.href="#";a.setAttribute("aria-disabled","true");a.onclick=function(e){e.preventDefault()}}box.appendChild(a)})})();
+
+(function(){var $=function(i){return document.getElementById(i)},pf=$("pf"),nf=$("nf");
+var h='<div class="ng" style="margin-top:6px">Choose a feature</div>',n=0;window.GR.forEach(function(g){h+='<div class="ng">'+g.t+'</div>';g.k.forEach(function(k){var f=window.FE.filter(function(x){return x.k===k})[0];n++;h+='<button class="nfi" data-nf="'+k+'"><small>0'+n+'</small>'+f.t+'</button>'})});
+h+='<div class="ng">More</div><a class="nlink" href="#" data-acct="1">My account</a><a class="nlink" href="#problem">The problem</a><a class="nlink" href="#use">How to use it</a><a class="nlink" href="#plans">Plans</a>';
+$("pfin").innerHTML=h;
+function closeAll(){pf.classList.add("hide");nf.setAttribute("aria-expanded","false")}
+nf.onclick=function(e){e.stopPropagation();var open=pf.classList.contains("hide");closeAll();if(open){pf.classList.remove("hide");nf.setAttribute("aria-expanded","true")}};
+pf.addEventListener("click",function(e){var k=e.target.closest&&e.target.closest("[data-nf]");if(k){closeAll();window.openF(k.getAttribute("data-nf"));return}if(e.target.classList&&e.target.classList.contains("nlink"))closeAll()});
+document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest("nav"))closeAll()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()})})();
+
+/* ===== Guardrails for Ask Asli ===== */
+var URG=/chest pain|trouble breathing|can'?t breathe|cannot breathe|difficulty breathing|severe allergic|anaphyla|swelling of (the )?(face|throat|tongue)|overdos|poison|suicid|kill myself|unconscious|passed out|seizure|heavy bleeding|having a stroke|heart attack/i;
+var NOADV=/\b(what|which) (dose|dosage)\b|how (much|many) [\w ]{0,20}should i (take|use|give)|dosage for|\bdiagnos|what should i take for|which (medicine|drug|tablet)s? should i|\bprescribe|is it safe (for me|to take)|\binteract|mix (it|them) with|take (it|them) together/i;
+function guard(q){if(URG.test(q))return '<div class="res bad"><h3>This may be an emergency</h3><p>Call 998 now or go to the nearest hospital. Asli cannot help with urgent symptoms.</p></div>';
+if(NOADV.test(q))return '<div class="res warn"><h3>Asli cannot advise on this</h3><p>Asli is not a doctor. It does not diagnose, suggest medicines or give doses. Please ask a licensed doctor or pharmacist. If it is urgent, call 998.</p></div>';return ""}
+window.guard=guard;
+/* ===== Accounts, verification and professional tools (MVP, saved on this device) ===== */
+(function(){var $=function(i){return document.getElementById(i)},KEY="asli_acct";
+/* Switch parts off by setting them to false. Change the two codes before you share the page. */
+var CFG={accounts:true,professional:true,business:true,verifyEmail:"au.okundaye@gmail.com",planEmail:"au.okundaye@gmail.com",codes:{pro:"CHANGE-ME-PRO",biz:"CHANGE-ME-BIZ"}};
+var PLANS={free:["Free","AED 0"],plus:["Plus","AED 15 a month"],family:["Family","AED 29 a month"],professional:["Professional","AED 49 a month"],pharmacy:["Pharmacy","AED 150 per branch a month"],travel:["Travel and relocation","From AED 500 a month"]};
+var ALERTS=[{b:"C7048C4",n:"Botox Cosmetic 100 units",t:"The Emirates Drug Establishment warned that this batch is counterfeit."},{b:"20251015",n:"NML Face Mask CG Blue",t:"The Emirates Drug Establishment recalled this batch because of contamination."}];
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var dlg=$("adlg"),ab=$("ab"),view="home",selPlan="";
+function findMed(q){q=(q||"").toLowerCase().trim();if(!q)return null;return SD.filter(function(d){return d.n.some(function(x){return q.indexOf(x)>-1||x.indexOf(q)>-1})})[0]||null}
+function mail(to,sub,body){location.href="mailto:"+to+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)}
+function field(id,l,ph,t){return '<label for="'+id+'">'+l+'</label><input id="'+id+'" '+(t?'type="'+t+'" ':'')+'autocomplete="off" placeholder="'+(ph||"")+'">'}
+function opts(arr){return arr.map(function(x){return'<option>'+x+'</option>'}).join("")}
+function st(o){return o?(o.status==="verified"?'<span class="stat v">Verified</span>':'<span class="stat p">Pending</span>'):'<span class="stat n">Not started</span>'}
+function verified(a){return a&&((a.prof&&a.prof.status==="verified")||(a.biz&&a.biz.status==="verified"))}
+function open(v,plan){if(!CFG.accounts)return;if(plan)selPlan=plan;view=v||"home";render();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");dlg.scrollTop=0}
+window.openAcct=open;
+function render(){var a=load(),h="",T={home:"My account",prof:"Health professional verification",biz:"Pharmacy or clinic verification",tools:"Professional tools"};$("at").textContent=T[view]||"My account";
+if(!a){ab.innerHTML='<p>Create an account to get more Ask Asli questions, save your trips and request a plan. In this preview your account is saved only on this device.</p>'+field("an","Your name","")+field("ae","Email","","email")+'<button class="btn" id="asign">Create account</button><p class="small">There is no password in this preview. Asli does not upload what you type.</p>';return}
+if(view==="home"){h='<div class="acard"><b>'+esc(a.name)+'</b><div class="small">'+esc(a.email)+'</div><div class="arow"><span>Plan</span><span>'+PLANS[a.plan||"free"][0]+(a.req?' (requested: '+PLANS[a.req][0]+')':'')+'</span></div>';
+if(CFG.professional)h+='<div class="arow"><span>Health professional</span><span>'+st(a.prof)+'</span></div>';if(CFG.business)h+='<div class="arow"><span>Pharmacy or clinic</span><span>'+st(a.biz)+'</span></div>';h+='</div>';
+h+='<label for="apl">Choose a plan</label><select id="apl">'+Object.keys(PLANS).map(function(k){return'<option value="'+k+'"'+((selPlan||a.req||a.plan||"free")===k?" selected":"")+'>'+PLANS[k][0]+' \u00b7 '+PLANS[k][1]+'</option>'}).join("")+'</select><button class="btn" id="areq">Request this plan</button><p class="small">Payments are not switched on yet. Your request is sent by email and Asli will contact you.</p>';
+if(CFG.professional)h+='<button class="btn alt" id="aprof">I am a health professional</button>';if(CFG.business)h+='<button class="btn alt" id="abiz">I run a pharmacy or clinic</button>';
+if(verified(a))h+='<button class="btn" id="atools">Open professional tools</button>';h+='<p><button class="btn alt" id="aout">Sign out</button></p>';ab.innerHTML=h;return}
+if(view==="prof"){var p=a.prof&&a.prof.data||{};h=a.prof?'<div class="acard"><b>Status: '+st(a.prof)+'</b><p class="small" style="margin:6px 0 0">Asli checks your licence with the authority that issued it, then sends you an approval code. Enter it below.</p></div>':'<p>Pharmacists, doctors and nurses can get the Professional plan after a licence check. Everyone can still use the basic tools and Ask Asli.</p>';
+h+=field("pn","Full name (as on your licence)",esc(p.name||a.name))+'<label for="pp">Profession</label><select id="pp">'+opts(["Pharmacist","Doctor","Nurse","Other"])+'</select>'+field("pl","Licence number",esc(p.lic||""))+'<label for="pa">Issued by</label><select id="pa">'+opts(["Dubai Health Authority","Department of Health Abu Dhabi","Ministry of Health and Prevention","Other"])+'</select>'+field("pe","Emirate",esc(p.em||""))+'<label><input type="checkbox" id="pc"> I agree that Asli may check these details with the issuing authority.</label><br><button class="btn" id="psend">'+(a.prof?"Send again":"Send for checking")+'</button>';
+if(a.prof&&a.prof.status!=="verified")h+=field("pcode","Approval code from Asli","")+'<button class="btn alt" id="pact">Activate</button>';h+='<p class="small">Do not send photos of IDs. Only the details above are sent, by email.</p><button class="btn alt" id="aback">Back</button>';ab.innerHTML=h;return}
+if(view==="biz"){var b=a.biz&&a.biz.data||{};h=a.biz?'<div class="acard"><b>Status: '+st(a.biz)+'</b><p class="small" style="margin:6px 0 0">Asli checks your trade licence, then sends you an approval code. Enter it below.</p></div>':'<p>Pharmacies, clinics and hospitals get staff tools and a counter QR code after a licence check.</p>';
+h+=field("bn","Business name",esc(b.name||""))+'<label for="bt">Type</label><select id="bt">'+opts(["Pharmacy","Clinic","Hospital","Travel or relocation company","Other"])+'</select>'+field("bl","Trade or pharmacy licence number",esc(b.lic||""))+'<label for="ba">Issued by</label><select id="ba">'+opts(["Dubai Health Authority","Department of Health Abu Dhabi","Ministry of Health and Prevention","Department of Economy and Tourism","Other"])+'</select>'+field("bb","Number of branches",esc(b.br||""))+'<label><input type="checkbox" id="bc"> I agree that Asli may check these details with the issuing authority.</label><br><button class="btn" id="bsend">'+(a.biz?"Send again":"Send for checking")+'</button>';
+if(a.biz&&a.biz.status!=="verified")h+=field("bcode","Approval code from Asli","")+'<button class="btn alt" id="bact">Activate</button>';
+if(a.biz){h+='<div class="acard"><b>Staff</b><div id="stlist">'+(a.staff||[]).map(function(x,i){return'<div class="arow"><span>'+esc(x)+'</span><span><button class="alt" data-sr="'+i+'" style="border:0;background:none;color:#a53124;cursor:pointer;font:inherit">Remove</button></span></div>'}).join("")+'</div>'+field("sn","Staff name or email","")+'<button class="btn alt" id="sadd">Add staff</button><p class="small">Staff access switches on once your business is verified.</p></div>'}
+h+='<button class="btn alt" id="aback">Back</button>';ab.innerHTML=h;return}
+if(view==="tools"){var opt=SD.map(function(d){return'<option>'+d.g+'</option>'}).join("");
+h='<div class="acard"><b>Patient guide</b><p class="small">Make a printable travel guide for a medicine.</p><select id="gm">'+opt+'</select>'+field("gn","Patient name (optional)","")+'<button class="btn" id="gprint">Print guide</button></div>';
+h+='<div class="acard"><b>Recall and alert check</b>'+field("rb","Batch number","")+'<button class="btn" id="rcheck">Check</button><div id="rres"></div></div>';
+h+='<div class="acard"><b>Bulk check</b><p class="small">One medicine name per line.</p><textarea id="bk" placeholder="Lyrica&#10;Panadol&#10;Tramadol"></textarea><button class="btn" id="bcheck">Check all</button><div id="bres"></div></div>';
+if(a.biz&&a.biz.status==="verified")h+='<div class="acard"><b>QR code for your counter</b><p class="small">Customers scan it and open Asli.</p>'+field("qu","Web address",esc(location.href.split("#")[0]))+'<button class="btn" id="qmake">Make QR code</button><div id="qout2"></div></div>';
+h+='<button class="btn alt" id="aback">Back</button>';ab.innerHTML=h}}
+function ctText(d){return d.c==="free"?"Not on the sample controlled list":d.c==="permit"?"Controlled: permit needed":"May not be allowed: confirm in writing"}
+ab.addEventListener("click",function(e){var id=e.target.id,a=load();
+if(id==="asign"){var n=$("an").value.trim(),m=$("ae").value.trim();if(!n||m.indexOf("@")<1){$("an").focus();return}save({name:n,email:m,plan:"free",staff:[]});view="home";render();return}
+if(!a)return;
+if(id==="aout"){try{localStorage.removeItem(KEY)}catch(x){}view="home";render();return}
+if(id==="aback"){view="home";render();return}
+if(id==="aprof"){view="prof";render();return}if(id==="abiz"){view="biz";render();return}if(id==="atools"){view="tools";render();return}
+if(id==="areq"){var k=$("apl").value;a.req=k;save(a);mail(CFG.planEmail,"Asli plan request: "+PLANS[k][0],"Name: "+a.name+"\nEmail: "+a.email+"\nPlan: "+PLANS[k][0]+" ("+PLANS[k][1]+")");render();return}
+if(id==="psend"){if(!$("pc").checked){$("pc").focus();return}var d={name:$("pn").value.trim(),prof:$("pp").value,lic:$("pl").value.trim(),auth:$("pa").value,em:$("pe").value.trim()};a.prof={status:(a.prof&&a.prof.status==="verified")?"verified":"pending",data:d};save(a);mail(CFG.verifyEmail,"Asli professional verification","Name: "+d.name+"\nProfession: "+d.prof+"\nLicence number: "+d.lic+"\nIssued by: "+d.auth+"\nEmirate: "+d.em+"\nAccount email: "+a.email);render();return}
+if(id==="pact"){if($("pcode").value.trim()===CFG.codes.pro){a.prof.status="verified";save(a);view="home";render()}else{$("pcode").value="";$("pcode").placeholder="That code is not right"}return}
+if(id==="bsend"){if(!$("bc").checked){$("bc").focus();return}var q={name:$("bn").value.trim(),type:$("bt").value,lic:$("bl").value.trim(),auth:$("ba").value,br:$("bb").value.trim()};a.biz={status:(a.biz&&a.biz.status==="verified")?"verified":"pending",data:q};save(a);mail(CFG.verifyEmail,"Asli business verification","Business: "+q.name+"\nType: "+q.type+"\nLicence number: "+q.lic+"\nIssued by: "+q.auth+"\nBranches: "+q.br+"\nAccount email: "+a.email);render();return}
+if(id==="bact"){if($("bcode").value.trim()===CFG.codes.biz){a.biz.status="verified";save(a);view="home";render()}else{$("bcode").value="";$("bcode").placeholder="That code is not right"}return}
+if(id==="sadd"){var v=$("sn").value.trim();if(v){a.staff=(a.staff||[]).concat([v]);save(a);render()}return}
+var sr=e.target.getAttribute&&e.target.getAttribute("data-sr");if(sr!==null&&sr!==undefined){a.staff.splice(parseInt(sr,10),1);save(a);render();return}
+if(id==="gprint"){var d=findMed($("gm").value)||SD[0],pn=$("gn").value.trim(),pa=$("printarea");pa.innerHTML='<h1>Medicine travel guide</h1><p><b>Medicine:</b> '+esc(d.g)+(pn?'<br><b>Patient:</b> '+esc(pn):'')+'<br><b>Travel status:</b> '+ctText(d)+'<br><b>Date:</b> '+new Date().toLocaleDateString("en-GB")+'</p><h3>What to do</h3><ol><li>Check the medicine on the official list of controlled medicines.</li><li>If a permit is needed, get a prescription and a medical report with the name, medicine, dose and quantity, stamped by the clinic.</li><li>Apply for the free import permit on the Emirates Drug Establishment website (UAE PASS for residents).</li><li>Carry the permit, prescription and report, and keep the medicine in its original packaging.</li><li>No permit? Declare the medicine at the airport.</li></ol><p>Limits: three months of controlled medicines and six months of prescription-only medicines.</p><h3>Sources</h3><p>u.ae: official list of controlled medicines<br>ede.gov.ae: Emirates Drug Establishment</p><p><small>Sample data in this preview. Information only, not medical advice. Always confirm on the official pages.</small></p>';window.print();return}
+if(id==="rcheck"){var b=$("rb").value.trim().toLowerCase(),hit=ALERTS.filter(function(x){return b&&x.b.toLowerCase()===b})[0];$("rres").innerHTML=hit?'<div class="res bad"><h3>Alert found</h3><p>'+esc(hit.n)+': '+esc(hit.t)+'</p></div>':'<div class="res unk"><h3>No notice in our sample</h3><p>That does not mean the batch is safe. Check the <a href="https://www.ede.gov.ae/en" target="_blank" rel="noopener">Emirates Drug Establishment</a> notices.</p></div>';return}
+if(id==="bcheck"){var L=$("bk").value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean).slice(0,50);$("bres").innerHTML=L.length?'<table><tr><th>Medicine</th><th>Travel status</th></tr>'+L.map(function(x){var d=findMed(x);return'<tr><td>'+esc(d?d.g:x)+'</td><td>'+(d?ctText(d):"Not on our list")+'</td></tr>'}).join("")+'</table>':"";return}
+if(id==="qmake"){var u=$("qu").value.trim(),o=$("qout2");if(!u)return;o.textContent="Making the QR code\u2026";function mk(){try{var q=qrcode(0,"M");q.addData(u);q.make();o.innerHTML=q.createImgTag(6,8)}catch(x){o.textContent="Could not make the code."}}
+if(window.qrcode)mk();else{var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";sc.onload=mk;sc.onerror=function(){o.textContent="The QR tool is not available on this connection."};document.head.appendChild(sc)}return}});
+$("ax").onclick=function(){dlg.close?dlg.close():dlg.removeAttribute("open")};dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-acct]");if(t){e.preventDefault();var n=document.getElementById("pf");if(n)n.classList.add("hide");open("home")}});
+/* plan buttons open the account window */
+document.querySelectorAll("#plans .plan a.btn").forEach(function(el){var m=(el.getAttribute("href")||"").match(/subject=Asli%20(.+?)%20plan/);if(!m||!CFG.accounts)return;var key=decodeURIComponent(m[1]).toLowerCase().replace(/\s+/g,"").replace("travelandrelocation","travel");el.addEventListener("click",function(e){e.preventDefault();open("home",key)})})})();
+</script>
+</body>
+</html>
